@@ -233,7 +233,7 @@ const PILAR_DATA = {
         badge: 'INF',
         nama: 'ARNOF DWI FERDIZA',
         jabatan: 'ANGGOTA DEPARTEMEN',
-        foto: 'pengurus/kominfo-1.jpg',
+        foto: 'pengurus/Arnof.jpeg',
       },
       {
         badge: 'INF',
