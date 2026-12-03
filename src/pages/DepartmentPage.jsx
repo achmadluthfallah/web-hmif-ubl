@@ -1,60 +1,357 @@
-import { INITIAL_STRUCTURE, INITIAL_GALLERY } from '../data/dummyData.js';
-import Reveal from '../components/Reveal.jsx';
+import { useState } from 'react';
+import { INITIAL_GALLERY } from '../data/dummyData.js';
 
-const DEPARTMENT_DETAILS = {
+const resolveFotoUrl = (foto) => {
+  if (!foto) return '';
+  if (
+    foto.startsWith('http://') ||
+    foto.startsWith('https://') ||
+    foto.startsWith('data:')
+  ) {
+    return foto;
+  }
+  const base = import.meta.env.BASE_URL || '/';
+  const cleanBase = base.endsWith('/') ? base : `${base}/`;
+  const cleanPath = foto.startsWith('/') ? foto.slice(1) : foto;
+  return `${cleanBase}${cleanPath}`;
+};
+
+function FotoAnggotaCard({ foto, nama, badge, isLeader }) {
+  const [imgError, setImgError] = useState(false);
+  const src = resolveFotoUrl(foto);
+
+  return (
+    <div
+      className={`w-16 h-16 rounded-full overflow-hidden flex items-center justify-center mb-3.5 transition-transform duration-300 group-hover:scale-105 ${
+        isLeader
+          ? 'bg-[#162d4d] border-2 border-[#F1C40F]'
+          : 'bg-[#21416e] border-2 border-[#21416e]/20'
+      }`}
+    >
+      {src && !imgError ? (
+        <img
+          src={src}
+          alt={nama}
+          onError={() => setImgError(true)}
+          className="w-full h-full object-cover object-top"
+        />
+      ) : (
+        <span
+          className={`font-extrabold text-xs tracking-wider uppercase ${
+            isLeader ? 'text-[#F1C40F]' : 'text-white'
+          }`}
+        >
+          {badge}
+        </span>
+      )}
+    </div>
+  );
+}
+
+// ==================== DATA PILAR ORGANISASI & FOTO ANGGOTA ====================
+// Simpan file foto di folder: public/pengurus/
+const PILAR_DATA = {
+  pimpinan: {
+    key: 'pimpinan',
+    tabLabel: 'PIMPINAN',
+    judul: 'PIMPINAN',
+    subjudul: 'Badan Pengurus Harian • Ketua Umum & Wakil Ketua Umum HMIF UBL',
+    tentang:
+      'Pimpinan HMIF UBL terdiri dari Ketua Umum dan Wakil Ketua Umum yang berperan sebagai pengambil kebijakan tertinggi, koordinator utama seluruh departemen, serta representasi resmi Himpunan Mahasiswa Informatika Universitas Bandar Lampung.',
+    fokusKerja: [
+      'Memimpin dan mengoordinasikan seluruh program kerja Badan Pengurus Harian dan Departemen',
+      'Menetapkan kebijakan strategis serta mewakili organisasi dalam hubungan internal maupun eksternal kampus',
+      'Mengawasi sinergi dan stabilitas kinerja kepengurusan HMIF UBL selama satu periode',
+      'Mengevaluasi capaian organisasi dan memastikan terlaksananya aspirasi mahasiswa Informatika',
+    ],
+    pengurus: [
+      {
+        badge: 'KETUM',
+        nama: 'RAMADHAN TRIANSYAH',
+        jabatan: 'KETUA UMUM',
+        foto: 'pengurus/ketum.jpg',
+      },
+      {
+        badge: 'WAKETUM',
+        nama: 'MUHAMMAD RAFLI',
+        jabatan: 'WAKIL KETUA UMUM',
+        foto: 'pengurus/waketum.jpg',
+      },
+    ],
+    galeriKategori: null,
+  },
+  sekretaris: {
+    key: 'sekretaris',
+    tabLabel: 'SEKRETARIS',
+    judul: 'SEKRETARIS UMUM',
+    subjudul: 'Kesekretariatan & Administrasi • 2 Anggota Pengurus Inti',
+    tentang:
+      'Sekretaris Umum terdiri dari 2 anggota yang bertanggung jawab penuh atas tata kelola administrasi kesekretariatan, pembuatan surat-menyurat resmi, pencatatan notulensi rapat, serta pengarsipan dokumen penting HMIF UBL.',
+    fokusKerja: [
+      'Mengelola seluruh administrasi surat-menyurat resmi internal maupun eksternal HMIF UBL',
+      'Menyusun notulensi rapat pengurus, rapat kerja, serta musyawarah organisasi',
+      'Mengarsipkan proposal, laporan pertanggungjawaban (LPJ), dan database dokumen himpunan',
+      'Mengatur penjadwalan agenda rapat dan koordinasi administratif antar departemen',
+    ],
+    pengurus: [
+      {
+        badge: 'SEKUM',
+        nama: 'AINY DWI MUKHTY',
+        jabatan: 'SEKRETARIS UMUM',
+        foto: 'pengurus/sekum.jpg',
+      },
+      {
+        badge: 'WASEKUM',
+        nama: 'SAFIRA TRIHAP SARI',
+        jabatan: 'WAKIL SEKRETARIS',
+        foto: 'pengurus/wasekum.jpg',
+      },
+    ],
+    galeriKategori: null,
+  },
+  bendahara: {
+    key: 'bendahara',
+    tabLabel: 'BENDAHARA',
+    judul: 'BENDAHARA UMUM',
+    subjudul: 'Keuangan & Anggaran • 2 Anggota Pengurus Inti',
+    tentang:
+      'Bendahara Umum terdiri dari 2 anggota yang bertugas mengelola sirkulasi kas organisasi, menyusun rencana anggaran biaya setiap program kerja, serta menjamin transparansi dan akuntabilitas laporan keuangan HMIF UBL.',
+    fokusKerja: [
+      'Menyusun Rencana Anggaran Biaya (RAB) untuk seluruh program kerja organisasi',
+      'Mengelola pemasukan, pengeluaran, serta pencatatan pembukuan kas HMIF UBL secara tertib',
+      'Melakukan verifikasi dan audit laporan keuangan setiap kegiatan kepanitiaan',
+      'Menyampaikan laporan transparansi keuangan berkala kepada pengurus dan anggota',
+    ],
+    pengurus: [
+      {
+        badge: 'BENDUM',
+        nama: 'NADIARA FANA PUSPITA',
+        jabatan: 'BENDAHARA UMUM',
+        foto: 'pengurus/bendum.jpg',
+      },
+      {
+        badge: 'WABENDUM',
+        nama: 'LARAS NATA NEGARA',
+        jabatan: 'WAKIL BENDAHARA',
+        foto: 'pengurus/wabendum.jpg',
+      },
+    ],
+    galeriKategori: null,
+  },
   sdm: {
-    kode: 'SDM',
-    nama: 'DEPARTEMEN SDM',
+    key: 'sdm',
+    tabLabel: 'SDM',
+    judul: 'DEPARTEMEN SDM',
     subjudul: 'Sumber Daya Manusia • Kaderisasi & Pengembangan Anggota',
-    deskripsi:
+    tentang:
       'Departemen Sumber Daya Manusia (SDM) berperan sebagai garda terdepan dalam proses kaderisasi, pengelolaan penerimaan pengurus baru (Open Recruitment), menjaga keharmonisan internal, serta meningkatkan soft-skill dan kapasitas kepemimpinan seluruh anggota HMIF UBL.',
-    fokusProkja: [
+    fokusKerja: [
       'Open Recruitment & Kaderisasi Pengurus Baru HMIF UBL',
       'Latihan Dasar Kepemimpinan Mahasiswa (LDKM)',
       'Upgrading & Malam Keakraban Internal Pengurus',
       'Monitoring Keaktifan & Apresiasi Kinerja Anggota',
     ],
+    pengurus: [
+      {
+        badge: 'KADEP',
+        nama: 'AURA FERONICA',
+        jabatan: 'KEPALA DEPARTEMEN SDM',
+        foto: 'pengurus/kadep-sdm.jpg',
+      },
+      {
+        badge: 'SDM',
+        nama: 'M. EFFINO AL HADID',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/sdm-1.jpg',
+      },
+      {
+        badge: 'SDM',
+        nama: 'M. JASON ARYA PAMUNGKAS',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/sdm-2.jpg',
+      },
+      {
+        badge: 'SDM',
+        nama: 'M. FAJAR RAMADHAN ALISYAD',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/sdm-3.jpg',
+      },
+      {
+        badge: 'SDM',
+        nama: 'AHBID OKTAVIAN WILDANI',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/sdm-4.jpg',
+      },
+      {
+        badge: 'SDM',
+        nama: 'EKA SETIAWATI',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/sdm-5.jpg',
+      },
+      {
+        badge: 'SDM',
+        nama: 'CANDRA LUKITA',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/sdm-6.jpg',
+      },
+      {
+        badge: 'SDM',
+        nama: 'LUCIANA GABRIELA DESTARI',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/sdm-7.jpg',
+      },
+      {
+        badge: 'SDM',
+        nama: 'SEPTIRA ASYFA MAHARANI',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/sdm-8.jpg',
+      },
+    ],
+    galeriKategori: 'SDM',
   },
   kominfo: {
-    kode: 'INF',
-    nama: 'DEPARTEMEN KOMINFO',
+    key: 'kominfo',
+    tabLabel: 'KOMINFO',
+    judul: 'DEPARTEMEN KOMINFO',
     subjudul: 'Komunikasi & Informasi • Publikasi, Media & Branding Organisasi',
-    deskripsi:
+    tentang:
       'Departemen Komunikasi dan Informasi (Kominfo) bertanggung jawab mengelola arus informasi publik, membangun identitas visual (branding) organisasi, mengelola media sosial serta website resmi HMIF UBL, dan mendokumentasikan seluruh kegiatan himpunan.',
-    fokusProkja: [
+    fokusKerja: [
       'Pengelolaan Website & Kanal Media Sosial Resmi HMIF UBL',
       'Publikasi Informasi Akademik, Prestasi & Agenda Kegiatan',
       'Desain Grafis, Produksi Konten Kreatif & Company Profile',
       'Dokumentasi & Liputan Seluruh Program Kerja Himpunan',
     ],
+    pengurus: [
+      {
+        badge: 'KADEP',
+        nama: 'NAILA APRILIA',
+        jabatan: 'KEPALA DEPARTEMEN KOMINFO',
+        foto: 'pengurus/kadep-kominfo.jpg',
+      },
+      {
+        badge: 'INF',
+        nama: 'ARNOF DWI FERDIZA',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/kominfo-1.jpg',
+      },
+      {
+        badge: 'INF',
+        nama: 'FAIZ AJI SAPTA WIJAYA',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/kominfo-2.jpg',
+      },
+      {
+        badge: 'INF',
+        nama: 'NAJWAN ARGYA ZILGWIN',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/kominfo-3.jpg',
+      },
+      {
+        badge: 'INF',
+        nama: 'ALLISYA AUREL PUTRI',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/kominfo-4.jpg',
+      },
+      {
+        badge: 'INF',
+        nama: 'TRIGIAN PRANATA',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/trigian.jpeg',
+      },
+      {
+        badge: 'INF',
+        nama: 'ALYCYA SYAHIRA HANAFI',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/kominfo-6.jpg',
+      },
+    ],
+    galeriKategori: 'Kominfo',
   },
   litbang: {
-    kode: 'LTB',
-    nama: 'DEPARTEMEN LITBANG',
-    subjudul: 'Penelitian & Pengembangan • Riset Teknologi & Evaluasi Organisasi',
-    deskripsi:
-      'Departemen Penelitian dan Pengembangan (Litbang) berfokus pada pengembangan keilmuan di bidang teknologi informasi, menyelenggarakan pelatihan teknis dan kajian ilmiah, serta melakukan riset evaluasi demi peningkatan mutu program kerja HMIF UBL.',
-    fokusProkja: [
-      'Pelatihan & Workshop Pemrograman (Web, Mobile, UI/UX, AI)',
-      'Kajian Ilmiah & Diskusi Tren Teknologi Informasi Terkini',
-      'Bank Soal, Persiapan Lomba IT & Pembinaan Kompetisi Mahasiswa',
-      'Riset Survei Kebutuhan Mahasiswa & Evaluasi Program Kerja',
+    key: 'litbang',
+    tabLabel: 'LITBANG',
+    judul: 'DEPARTEMEN LITBANG',
+    subjudul: 'Penelitian & Pengembangan • Riset Teknologi, Kajian & Evaluasi',
+    tentang:
+      'Departemen Penelitian dan Pengembangan (Litbang) berfokus pada kajian keilmuan informatika, penyelenggaraan pelatihan teknologi, penyerapan aspirasi mahasiswa, serta evaluasi pengembangan mutu program kerja HMIF UBL.',
+    fokusKerja: [
+      'Menyelenggarakan workshop, seminar, dan pelatihan pemrograman bagi mahasiswa',
+      'Menyusun kajian ilmiah dan diskusi isu perkembangan teknologi informasi terkini',
+      'Menghimpun dan menganalisis kotak aspirasi mahasiswa Program Studi Informatika',
+      'Melakukan riset evaluasi keberhasilan program kerja sebagai bahan perbaikan organisasi',
     ],
+    pengurus: [
+      {
+        badge: 'KADEP',
+        nama: 'ZDAHRA ZAQYA AL HUSNA',
+        jabatan: 'KEPALA DEPARTEMEN LITBANG',
+        foto: 'pengurus/kadep-litbang.jpg',
+      },
+      {
+        badge: 'LTB',
+        nama: 'MASRUR AFANDI',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/litbang-1.jpg',
+      },
+      {
+        badge: 'LTB',
+        nama: 'DEDI MALIK SAPUTRA',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/litbang-2.jpg',
+      },
+      {
+        badge: 'LTB',
+        nama: 'JOHAN SATRIA PERKASA',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/litbang-3.jpg',
+      },
+      {
+        badge: 'LTB',
+        nama: 'CALYSTA ZAHRA ELYSIA',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/litbang-4.jpg',
+      },
+      {
+        badge: 'LTB',
+        nama: 'M. RAEHAN AL FAZRI YASIN',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/litbang-5.jpg',
+      },
+      {
+        badge: 'LTB',
+        nama: 'ZAHRA BINTANG DEWI S.',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/litbang-6.jpg',
+      },
+      {
+        badge: 'LTB',
+        nama: 'ACHMAD LUTH FALLAH',
+        jabatan: 'ANGGOTA DEPARTEMEN',
+        foto: 'pengurus/litbang-7.jpg',
+      },
+    ],
+    galeriKategori: 'Litbang',
   },
 };
 
+const PILAR_KEYS = [
+  'pimpinan',
+  'sekretaris',
+  'bendahara',
+  'sdm',
+  'kominfo',
+  'litbang',
+];
+
 export default function DepartmentPage({
-  selectedDept,
+  selectedDept = 'sdm',
   setSelectedDept,
   setActivePage,
   galeri = [],
 }) {
-  const deptKey = (selectedDept || 'sdm').toLowerCase();
-  const detail = DEPARTMENT_DETAILS[deptKey] || DEPARTMENT_DETAILS.sdm;
-
-  const strukturDept = INITIAL_STRUCTURE?.departemen?.find((d) =>
-    d.namaDepartemen?.toLowerCase().includes(deptKey)
-  );
+  const activeKey = PILAR_DATA[selectedDept] ? selectedDept : 'pimpinan';
+  const current = PILAR_DATA[activeKey];
 
   const allGallery =
     galeri && galeri.length > 0
@@ -67,198 +364,193 @@ export default function DepartmentPage({
         }))
       : INITIAL_GALLERY;
 
-  const deptGallery = allGallery.filter(
-    (item) => item.kategori?.toLowerCase() === deptKey
-  );
+  const relatedGallery = current.galeriKategori
+    ? allGallery.filter(
+        (item) =>
+          item.kategori?.toLowerCase() === current.galeriKategori.toLowerCase()
+      )
+    : [];
+
+  const handleBackToPilar = () => {
+    setActivePage('landing');
+    setTimeout(() => {
+      const el = document.getElementById('departemen');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 120);
+  };
 
   return (
-    <main key={deptKey} className="flex-1 pt-20 bg-gray-50 text-gray-800 animate-page-in">
-      {/* Header Banner Departemen */}
-      <section className="bg-[#21416e] text-white py-16 px-6">
-        <div className="max-w-7xl mx-auto">
+    <main className="flex-1 bg-white animate-page-in">
+      {/* ==================== HEADER BANNER BIRU ==================== */}
+      <section className="bg-[#21416e] text-white pt-28 pb-14">
+        <div className="max-w-7xl mx-auto px-6">
           <button
-            onClick={() => {
-              setActivePage('landing');
-              setTimeout(() => {
-                const el = document.getElementById('departemen');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }, 100);
-            }}
-            className="inline-flex items-center gap-2 text-xs font-bold text-[#F1C40F] hover:underline mb-6 transition-transform hover:-translate-x-1"
+            type="button"
+            onClick={handleBackToPilar}
+            className="text-xs font-bold text-[#F1C40F] hover:underline mb-4 inline-flex items-center gap-1.5 cursor-pointer"
           >
             ← Kembali ke Pilar Organisasi
           </button>
 
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-3">
-              <span className="inline-block bg-[#F1C40F] text-[#21416e] font-extrabold text-xs px-3 py-1 rounded-full tracking-wider uppercase">
-                Pilar Organisasi HMIF UBL
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div>
+              <span className="inline-block bg-[#F1C40F] text-[#21416e] text-[11px] font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider mb-3">
+                PILAR ORGANISASI HMIF UBL
               </span>
-              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">{detail.nama}</h1>
-              <p className="text-blue-100 text-sm sm:text-base">{detail.subjudul}</p>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight uppercase">
+                {current.judul}
+              </h1>
+              <p className="text-sm sm:text-base text-blue-100/90 mt-2">
+                {current.subjudul}
+              </p>
             </div>
 
-            {/* Navigasi Cepat Antar Departemen */}
+            {/* Tombol Switcher Antar Pilar */}
             <div className="flex flex-wrap gap-2">
-              {['sdm', 'kominfo', 'litbang'].map((key) => (
-                <button
-                  key={key}
-                  onClick={() => {
-                    setSelectedDept(key);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className={`px-4 py-2 rounded-lg text-xs font-bold uppercase transition-all duration-200 active:scale-95 ${
-                    deptKey === key
-                      ? 'bg-[#F1C40F] text-[#21416e] shadow scale-105'
-                      : 'bg-white/10 text-white hover:bg-white/20'
-                  }`}
-                >
-                  {key}
-                </button>
-              ))}
+              {PILAR_KEYS.map((key) => {
+                const isSelected = key === activeKey;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setSelectedDept && setSelectedDept(key)}
+                    className={`px-3.5 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wide transition cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#F1C40F] text-[#21416e] shadow-md'
+                        : 'bg-white/10 hover:bg-white/20 text-white'
+                    }`}
+                  >
+                    {PILAR_DATA[key].tabLabel}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Konten Deskripsi & Fokus Program Kerja */}
-      <section className="py-16 px-6 max-w-7xl mx-auto space-y-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7">
-            <Reveal direction="left">
-              <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 space-y-4">
-                <h2 className="text-2xl font-bold text-[#21416e]">Tentang {detail.nama}</h2>
-                <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
-                  {detail.deskripsi}
-                </p>
-              </div>
-            </Reveal>
+      {/* ==================== KONTEN UTAMA ==================== */}
+      <section className="max-w-7xl mx-auto px-6 py-12 space-y-10">
+        {/* 2 Kartu Utama: Tentang & Fokus Program Kerja */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="bg-white rounded-2xl p-8 border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+            <h2 className="text-xl font-extrabold text-[#21416e] mb-4">
+              Tentang {current.judul}
+            </h2>
+            <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
+              {current.tentang}
+            </p>
           </div>
 
-          <div className="lg:col-span-5">
-            <Reveal direction="right" delay={120}>
-              <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 space-y-4">
-                <h3 className="text-lg font-bold text-[#21416e]">Fokus Program Kerja</h3>
-                <ul className="space-y-3 text-sm text-gray-600">
-                  {detail.fokusProkja.map((prokja, idx) => (
-                    <li key={idx} className="flex items-start gap-3">
-                      <span className="w-6 h-6 rounded-full bg-[#21416e] text-[#F1C40F] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                        {idx + 1}
-                      </span>
-                      <span>{prokja}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
+          <div className="bg-white rounded-2xl p-8 border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+            <h2 className="text-xl font-extrabold text-[#21416e] mb-5">
+              Fokus Program Kerja
+            </h2>
+            <ul className="space-y-3.5">
+              {current.fokusKerja.map((fokus, idx) => (
+                <li key={idx} className="flex items-start gap-3.5">
+                  <span className="w-6 h-6 rounded-full bg-[#21416e] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    {idx + 1}
+                  </span>
+                  <span className="text-gray-700 text-sm leading-relaxed">
+                    {fokus}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Susunan Pengurus Departemen */}
-        {strukturDept && (
-          <Reveal>
-            <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 space-y-6">
-              <div className="border-b border-gray-100 pb-4">
-                <h2 className="text-2xl font-bold text-[#21416e]">
-                  Pengurus {strukturDept.namaDepartemen}
-                </h2>
-                <p className="text-xs text-gray-500 mt-1">
-                  Periode Kepengurusan {INITIAL_STRUCTURE.periode}
-                </p>
-              </div>
+        {/* Kartu Besar Pengurus */}
+        <div className="bg-white rounded-2xl p-8 border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+          <div className="pb-5 border-b border-gray-100">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#21416e]">
+              Pengurus {current.judul}
+            </h2>
+            <p className="text-xs text-gray-500 mt-1">
+              Periode Kepengurusan 2026/2027
+            </p>
+          </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-                <div className="bg-[#21416e] text-white rounded-xl p-4 text-center shadow transition-transform duration-300 hover:-translate-y-1">
-                  <div className="w-16 h-16 rounded-full mx-auto mb-3 overflow-hidden border-2 border-[#F1C40F] bg-[#162c4b] flex items-center justify-center">
-                    {strukturDept.kadep.foto ? (
-                      <img
-                        src={strukturDept.kadep.foto}
-                        alt={strukturDept.kadep.nama}
-                        className="w-full h-full object-cover object-top"
-                      />
-                    ) : (
-                      <span className="text-[#F1C40F] font-extrabold text-sm">KADEP</span>
-                    )}
-                  </div>
-                  <p className="font-bold text-xs uppercase text-[#F1C40F]">
-                    {strukturDept.kadep.nama}
-                  </p>
-                  <p className="text-[11px] text-blue-100 mt-1">{strukturDept.kadep.jabatan}</p>
-                </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mt-6">
+            {current.pengurus.map((person, index) => {
+              const isLeader = index === 0;
+              return (
+                <div
+                  key={`${activeKey}-${index}`}
+                  className={`group rounded-xl p-6 text-center flex flex-col items-center justify-center transition ${
+                    isLeader
+                      ? 'bg-[#21416e] shadow-sm'
+                      : 'bg-[#F8FAFC] border border-gray-100 hover:shadow-md'
+                  }`}
+                >
+                  <FotoAnggotaCard
+                    foto={person.foto}
+                    nama={person.nama}
+                    badge={person.badge}
+                    isLeader={isLeader}
+                  />
 
-                {strukturDept.anggota.map((anggota, idx) => (
-                  <div
-                    key={idx}
-                    className="bg-gray-50 border border-gray-100 rounded-xl p-4 text-center transition-all duration-300 hover:bg-white hover:shadow-md hover:-translate-y-1"
+                  <h3
+                    className={`font-extrabold text-xs uppercase tracking-wide leading-snug ${
+                      isLeader ? 'text-[#F1C40F]' : 'text-[#21416e]'
+                    }`}
                   >
-                    <div className="w-16 h-16 rounded-full mx-auto mb-3 overflow-hidden border-2 border-[#21416e]/20 bg-[#21416e] flex items-center justify-center">
-                      {anggota.foto ? (
-                        <img
-                          src={anggota.foto}
-                          alt={anggota.nama}
-                          className="w-full h-full object-cover object-top"
-                        />
-                      ) : (
-                        <span className="text-white font-bold text-xs">{detail.kode}</span>
-                      )}
-                    </div>
-                    <p className="font-bold text-xs uppercase text-[#21416e]">{anggota.nama}</p>
-                    <p className="text-[11px] text-gray-500 mt-1">{anggota.jabatan}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-        )}
+                    {person.nama}
+                  </h3>
 
-        {/* Dokumentasi Kegiatan Departemen */}
-        <div className="space-y-6">
-          <Reveal>
-            <div>
-              <h2 className="text-2xl font-bold text-[#21416e]">
-                Dokumentasi Program Kerja {detail.nama}
+                  <p
+                    className={`text-[10px] font-medium uppercase tracking-wider mt-1 ${
+                      isLeader ? 'text-blue-100/90' : 'text-gray-500'
+                    }`}
+                  >
+                    {person.jabatan}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Dokumentasi Program Kerja (Tampil untuk Departemen yang memiliki galeri) */}
+        {relatedGallery.length > 0 && (
+          <div className="pt-2">
+            <div className="mb-6">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#21416e]">
+                Dokumentasi Program Kerja {current.judul}
               </h2>
-              <p className="text-sm text-gray-500 mt-1">
-                Kegiatan yang telah dilaksanakan oleh {detail.nama}.
+              <p className="text-xs sm:text-sm text-gray-500 mt-1">
+                Kegiatan yang telah dilaksanakan oleh {current.judul}.
               </p>
             </div>
-          </Reveal>
 
-          {deptGallery.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {deptGallery.map((item, idx) => (
-                <Reveal key={item.id} delay={(idx % 3) * 120} className="h-full">
-                  <div className="group h-full bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 border border-gray-100 flex flex-col justify-between">
-                    <div>
-                      <div className="overflow-hidden">
-                        <img
-                          src={item.foto}
-                          alt={item.judul}
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                      </div>
-                      <div className="p-5">
-                        <p className="text-xs text-gray-400 font-semibold">{item.tanggal}</p>
-                        <h3 className="text-base font-bold text-[#21416e] mt-1">{item.judul}</h3>
-                        <p className="text-gray-500 text-xs mt-2 leading-relaxed">
-                          {item.deskripsi}
-                        </p>
-                      </div>
-                    </div>
+              {relatedGallery.map((item) => (
+                <div
+                  key={item.id}
+                  className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm"
+                >
+                  <img
+                    src={item.foto}
+                    alt={item.judul}
+                    className="w-full h-48 object-cover"
+                  />
+                  <div className="p-5">
+                    <span className="text-xs font-semibold text-gray-400">
+                      {item.tanggal}
+                    </span>
+                    <h3 className="text-base font-bold text-[#21416e] mt-1">
+                      {item.judul}
+                    </h3>
+                    <p className="text-xs text-gray-500 mt-1.5 line-clamp-2">
+                      {item.deskripsi}
+                    </p>
                   </div>
-                </Reveal>
+                </div>
               ))}
             </div>
-          ) : (
-            <Reveal>
-              <div className="bg-white rounded-2xl p-8 text-center border border-gray-100 text-sm text-gray-500">
-                Belum ada dokumentasi kegiatan yang dipublikasikan untuk {detail.nama}.
-              </div>
-            </Reveal>
-          )}
-        </div>
+          </div>
+        )}
       </section>
     </main>
   );

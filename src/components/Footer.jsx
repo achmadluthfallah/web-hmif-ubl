@@ -35,7 +35,7 @@ export default function Footer() {
         <div>
           <h4 className="text-[#F1C40F] font-bold mb-4">Alamat Sekretariat</h4>
           <p className="text-sm text-gray-300 leading-relaxed">
-            Gedung Student Center Lt. 2, Universitas Bandar Lampung.
+            Gedung M Lt. 1 Pasca Sarjana, Universitas Bandar Lampung, Jl. Z.A. Pagar Alam No.26, Rajabasa, Bandar Lampung.
           </p>
         </div>
       </div>

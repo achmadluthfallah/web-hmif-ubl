@@ -104,7 +104,28 @@ export default function LandingPage({
           (item) => item.kategori?.toLowerCase() === selectedCategory.toLowerCase()
         );
 
-  const pilarDepartemen = [
+  const pilarOrganisasi = [
+    {
+      key: 'pimpinan',
+      kode: 'PIM',
+      nama: 'PIMPINAN',
+      deskripsi:
+        'Memimpin, mengoordinasikan, dan menentukan arah kebijakan strategis seluruh kegiatan serta roda organisasi HMIF UBL.',
+    },
+    {
+      key: 'sekretaris',
+      kode: 'SKU',
+      nama: 'SEKRETARIS UMUM',
+      deskripsi:
+        'Mengelola administrasi kesekretariatan, persuratan resmi, notulensi rapat, serta pengarsipan dokumen organisasi.',
+    },
+    {
+      key: 'bendahara',
+      kode: 'BEN',
+      nama: 'BENDAHARA UMUM',
+      deskripsi:
+        'Mengelola perencanaan anggaran, pembukuan kas, transparansi laporan keuangan, dan pendanaan seluruh program kerja.',
+    },
     {
       key: 'sdm',
       kode: 'SDM',
@@ -128,8 +149,8 @@ export default function LandingPage({
     },
   ];
 
-  const handleOpenDepartemen = (deptKey) => {
-    if (setSelectedDept) setSelectedDept(deptKey);
+  const handleOpenPilar = (pilarKey) => {
+    if (setSelectedDept) setSelectedDept(pilarKey);
     setActivePage('departemen');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -206,7 +227,7 @@ export default function LandingPage({
               </Reveal>
             </div>
 
-            {/* KOLOM KANAN: Logo HMIF Tanpa Lingkaran (Hanya tampil di PC/Laptop) */}
+            {/* KOLOM KANAN: Logo HMIF Tanpa Lingkaran */}
             <div className="hidden lg:flex lg:col-span-5 justify-end">
               <Reveal direction="zoom" delay={200}>
                 <div className="flex items-center justify-center animate-hero-float">
@@ -235,33 +256,35 @@ export default function LandingPage({
         </button>
       </section>
 
-      {/* ==================== SECTION: 3 PILAR ORGANISASI ==================== */}
+      {/* ==================== SECTION: PILAR ORGANISASI KAMI ==================== */}
       <section id="departemen" className="py-20 bg-white scroll-mt-20">
         <div className="max-w-7xl mx-auto px-6">
           <Reveal>
             <div className="text-center mb-16">
               <h2 className="text-3xl font-bold text-[#21416e]">Pilar Organisasi Kami</h2>
               <p className="text-gray-600 mt-2">
-                Tiga departemen utama yang menggerakkan seluruh program kerja HMIF UBL
+                Badan Pengurus Harian dan tiga departemen utama yang menggerakkan seluruh program kerja HMIF UBL
               </p>
             </div>
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {pilarDepartemen.map((dept, index) => (
-              <Reveal key={dept.key} delay={index * 130} className="h-full">
+            {pilarOrganisasi.map((item, index) => (
+              <Reveal key={item.key} delay={(index % 3) * 130} className="h-full">
                 <div
-                  onClick={() => handleOpenDepartemen(dept.key)}
+                  onClick={() => handleOpenPilar(item.key)}
                   className="group h-full bg-[#F3F4F6]/60 hover:bg-white rounded-2xl p-8 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 cursor-pointer flex flex-col justify-between"
                 >
                   <div className="text-center">
                     <div className="w-16 h-16 bg-[#21416e]/10 group-hover:bg-[#21416e] text-[#21416e] group-hover:text-[#F1C40F] rounded-2xl flex items-center justify-center mx-auto mb-6 font-bold text-xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-3">
-                      {dept.kode}
+                      {item.kode}
                     </div>
+
                     <h3 className="text-xl font-bold text-[#21416e] group-hover:text-blue-700 mb-2 transition">
-                      {dept.nama}
+                      {item.nama}
                     </h3>
-                    <p className="text-gray-500 text-sm leading-relaxed">{dept.deskripsi}</p>
+
+                    <p className="text-gray-500 text-sm leading-relaxed">{item.deskripsi}</p>
                   </div>
 
                   <div className="pt-4 mt-6 border-t border-gray-200/80 flex items-center justify-between text-xs font-semibold text-[#21416e]">
@@ -489,7 +512,7 @@ export default function LandingPage({
         </div>
       </section>
 
-      {/* ==================== MODAL LIGHTBOX DETAIL FOTO (PORTAL DI TENGAH LAYAR) ==================== */}
+      {/* ==================== MODAL LIGHTBOX DETAIL FOTO ==================== */}
       {activePhoto &&
         createPortal(
           <div
@@ -536,7 +559,7 @@ export default function LandingPage({
           document.body
         )}
 
-      {/* ==================== MODAL DETAIL BERITA / KAJIAN (PORTAL DI TENGAH LAYAR) ==================== */}
+      {/* ==================== MODAL DETAIL BERITA / KAJIAN ==================== */}
       {activeBerita &&
         createPortal(
           <div

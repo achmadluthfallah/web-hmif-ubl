@@ -1,216 +1,383 @@
-import { INITIAL_STRUCTURE } from '../data/dummyData.js';
-import Reveal from '../components/Reveal.jsx';
+import { useState } from 'react';
 
-function MemberCard({ nama, jabatan, foto, size = 'md' }) {
-  const avatarSize =
-    size === 'lg'
-      ? 'w-24 h-24'
-      : size === 'sm'
-      ? 'w-14 h-14'
-      : 'w-20 h-20';
+const resolveFotoUrl = (foto) => {
+  if (!foto) return '';
+  if (
+    foto.startsWith('http://') ||
+    foto.startsWith('https://') ||
+    foto.startsWith('data:')
+  ) {
+    return foto;
+  }
+  const base = import.meta.env.BASE_URL || '/';
+  const cleanBase = base.endsWith('/') ? base : `${base}/`;
+  const cleanPath = foto.startsWith('/') ? foto.slice(1) : foto;
+  return `${cleanBase}${cleanPath}`;
+};
+
+function FotoLingkaran({ foto, nama, sizeClass = 'w-20 h-20', isLarge = false }) {
+  const [imgError, setImgError] = useState(false);
+  const src = resolveFotoUrl(foto);
 
   return (
-    <div className="flex flex-col items-center text-center group">
-      <div
-        className={`${avatarSize} rounded-full overflow-hidden bg-[#162c4b] border-2 border-[#F1C40F] shadow-md flex items-center justify-center mb-2 group-hover:scale-105 group-hover:shadow-yellow-400/20 group-hover:shadow-lg transition-all duration-300`}
-      >
-        {foto ? (
-          <img
-            src={foto}
-            alt={nama}
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-cover object-top"
-          />
-        ) : (
-          <svg
-            className="w-2/3 h-2/3 text-white/70 mt-2"
-            fill="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
-          </svg>
-        )}
-      </div>
+    <div
+      className={`${sizeClass} rounded-full border-2 border-[#F1C40F] bg-[#1c3861] overflow-hidden flex items-center justify-center mx-auto shadow-md transition-transform duration-300 group-hover:scale-105`}
+    >
+      {src && !imgError ? (
+        <img
+          src={src}
+          alt={nama}
+          onError={() => setImgError(true)}
+          className="w-full h-full object-cover object-top"
+        />
+      ) : (
+        <svg
+          className={`${isLarge ? 'w-12 h-12' : 'w-10 h-10'} text-gray-300/80`}
+          fill="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z" />
+        </svg>
+      )}
+    </div>
+  );
+}
 
-      <div className="w-full max-w-[175px] shadow-md rounded overflow-hidden transition-transform duration-300 group-hover:-translate-y-0.5">
-        <div className="bg-[#F1C40F] text-[#21416e] font-extrabold text-[10px] sm:text-[11px] px-2 py-1 leading-tight uppercase tracking-tight">
-          {nama}
+function KartuPengurusBagan({ person, isLarge = false, highlight = false }) {
+  return (
+    <div
+      className={`group flex flex-col items-center text-center ${
+        highlight
+          ? 'bg-white/[0.06] border border-white/15 rounded-2xl px-5 py-4 shadow-lg'
+          : ''
+      }`}
+    >
+      <FotoLingkaran
+        foto={person.foto}
+        nama={person.nama}
+        sizeClass={isLarge ? 'w-24 h-24' : 'w-20 h-20'}
+        isLarge={isLarge}
+      />
+
+      <div className="mt-3 shadow-md rounded-md overflow-hidden min-w-[148px] max-w-[185px]">
+        <div className="bg-[#F1C40F] text-[#162d4d] font-extrabold text-[11px] px-3 py-1 uppercase tracking-wide leading-tight">
+          {person.nama}
         </div>
-        <div className="bg-white text-[#21416e] font-bold text-[8.5px] sm:text-[9px] px-1.5 py-0.5 leading-tight uppercase border-t border-[#21416e]/10">
-          {jabatan}
+        <div className="bg-white text-[#162d4d] font-bold text-[9.5px] px-3 py-0.5 uppercase tracking-wider">
+          {person.jabatan}
         </div>
       </div>
     </div>
   );
 }
 
+// ==================== DATA PENGURUS & LOKASI FILE FOTO ====================
+// Simpan file foto di folder: public/pengurus/
+const STRUKTUR_DATA = {
+  ketum: {
+    nama: 'RAMADHAN TRIANSYAH',
+    jabatan: 'KETUA UMUM',
+    foto: 'pengurus/ketum.jpg',
+  },
+  bph: [
+    {
+      nama: 'SAFIRA TRIHAP SARI',
+      jabatan: 'WAKIL SEKRETARIS',
+      foto: 'pengurus/wasekum.jpg',
+    },
+    {
+      nama: 'AINY DWI MUKHTY',
+      jabatan: 'SEKRETARIS UMUM',
+      foto: 'pengurus/sekum.jpg',
+    },
+    {
+      nama: 'MUHAMMAD RAFLI',
+      jabatan: 'WAKIL KETUA',
+      foto: 'pengurus/waketum.jpg',
+      isCenter: true,
+    },
+    {
+      nama: 'NADIARA FANA PUSPITA',
+      jabatan: 'BENDAHARA UMUM',
+      foto: 'pengurus/bendum.jpg',
+    },
+    {
+      nama: 'LARAS NATA NEGARA',
+      jabatan: 'WAKIL BENDAHARA',
+      foto: 'pengurus/wabendum.jpg',
+    },
+  ],
+  departemen: [
+    {
+      judul: 'DEPARTEMEN KOMINFO',
+      kadep: {
+        nama: 'NAILA APRILIA',
+        jabatan: 'KEPALA DEPARTEMEN KOMINFO',
+        foto: 'pengurus/kadep-kominfo.jpg',
+      },
+      anggota: [
+        {
+          nama: 'ARNOF DWI FERDIZA',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/Arnof.jpeg',
+        },
+        {
+          nama: 'FAIZ AJI SAPTA WIJAYA',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/kominfo-2.jpg',
+        },
+        {
+          nama: 'NAJWAN ARGYA ZILGWIN',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/kominfo-3.jpg',
+        },
+        {
+          nama: 'ALLISYA AUREL PUTRI',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/kominfo-4.jpg',
+        },
+        {
+          nama: 'TRIGIAN PRANATA',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/kominfo-5.jpg',
+        },
+        {
+          nama: 'ALYCYA SYAHIRA HANAFI',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/kominfo-6.jpg',
+        },
+      ],
+    },
+    {
+      judul: 'DEPARTEMEN SDM',
+      kadep: {
+        nama: 'AURA FERONICA',
+        jabatan: 'KEPALA DEPARTEMEN SDM',
+        foto: 'pengurus/kadep-sdm.jpg',
+      },
+      anggota: [
+        {
+          nama: 'M. EFFINO AL HADID',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/sdm-1.jpg',
+        },
+        {
+          nama: 'M. JASON ARYA PAMUNGKAS',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/sdm-2.jpg',
+        },
+        {
+          nama: 'M. FAJAR RAMADHAN ALISYAD',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/sdm-3.jpg',
+        },
+        {
+          nama: 'AHBID OKTAVIAN WILDANI',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/sdm-4.jpg',
+        },
+        {
+          nama: 'EKA SETIAWATI',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/sdm-5.jpg',
+        },
+        {
+          nama: 'CANDRA LUKITA',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/sdm-6.jpg',
+        },
+        {
+          nama: 'LUCIANA GABRIELA DESTARI',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/sdm-7.jpg',
+        },
+        {
+          nama: 'SEPTIRA ASYFA MAHARANI',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/sdm-8.jpg',
+        },
+      ],
+    },
+    {
+      judul: 'DEPARTEMEN LITBANG',
+      kadep: {
+        nama: 'ZDAHRA ZAQYA AL HUSNA',
+        jabatan: 'KEPALA DEPARTEMEN LITBANG',
+        foto: 'pengurus/kadep-litbang.jpg',
+      },
+      anggota: [
+        {
+          nama: 'MASRUR AFANDI',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/litbang-1.jpg',
+        },
+        {
+          nama: 'DEDI MALIK SAPUTRA',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/litbang-2.jpg',
+        },
+        {
+          nama: 'JOHAN SATRIA PERKASA',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/litbang-3.jpg',
+        },
+        {
+          nama: 'CALYSTA ZAHRA ELYSIA',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/litbang-4.jpg',
+        },
+        {
+          nama: 'M. RAEHAN AL FAZRI YASIN',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/litbang-5.jpg',
+        },
+        {
+          nama: 'ZAHRA BINTANG DEWI S.',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/litbang-6.jpg',
+        },
+        {
+          nama: 'ACHMAD LUTH FALLAH',
+          jabatan: 'ANGGOTA DEPARTEMEN',
+          foto: 'pengurus/litbang-7.jpg',
+        },
+      ],
+    },
+  ],
+};
+
 export default function StrukturPage({ setActivePage }) {
   return (
-    <main className="flex-1 pt-20 bg-gradient-to-b from-[#1a3459] via-[#21416e] to-[#162c4b] text-white animate-page-in">
-      <section className="py-16 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto">
-          {/* Judul Bagan */}
-          <Reveal>
-            <div className="text-center mb-12 space-y-2">
-              <p className="text-[#F1C40F] font-extrabold tracking-widest text-sm sm:text-base uppercase">
-                STRUKTUR KEPENGURUSAN
-              </p>
-              <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight uppercase">
-                Himpunan Mahasiswa Informatika
-                <span className="block text-xl sm:text-3xl mt-1">Universitas Bandar Lampung</span>
-              </h1>
-              <div className="pt-2">
-                <span className="inline-block bg-white text-[#F1C40F] drop-shadow font-extrabold text-sm sm:text-lg px-6 py-1.5 rounded-lg tracking-wider">
-                  PERIODE {INITIAL_STRUCTURE.periode}
-                </span>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* LEVEL 1: MUBES -> PEMBINA -> DPH & KETUA UMUM */}
-          <div className="flex flex-col items-center">
-            <Reveal direction="zoom" delay={100}>
-              <div className="bg-white text-[#21416e] font-extrabold text-xs sm:text-sm px-6 py-1.5 rounded shadow">
-                MUBES
-              </div>
-            </Reveal>
-
-            <div className="relative flex items-center justify-center w-full max-w-md h-12">
-              <div className="w-0.5 h-full bg-white/80"></div>
-              <div className="absolute left-1/2 flex items-center">
-                <div className="w-8 sm:w-14 border-t-2 border-dashed border-white/80"></div>
-                <div className="bg-white text-[#21416e] font-extrabold text-xs px-4 py-1 rounded shadow whitespace-nowrap">
-                  PEMBINA
-                </div>
-              </div>
-            </div>
-
-            <Reveal direction="zoom" delay={200}>
-              <div className="relative flex items-center justify-center w-full max-w-xl">
-                <div className="hidden sm:flex items-center mr-4">
-                  <div className="bg-white text-[#21416e] font-extrabold text-xs px-5 py-1 rounded shadow">
-                    DPH
-                  </div>
-                  <div className="w-10 border-t-2 border-dashed border-white/80"></div>
-                </div>
-
-                <MemberCard
-                  nama={INITIAL_STRUCTURE.ketuaUmum.nama}
-                  jabatan={INITIAL_STRUCTURE.ketuaUmum.jabatan}
-                  foto={INITIAL_STRUCTURE.ketuaUmum.foto}
-                  size="lg"
-                />
-              </div>
-            </Reveal>
-
-            <div className="sm:hidden mt-3">
-              <span className="bg-white text-[#21416e] font-extrabold text-xs px-4 py-1 rounded shadow">
-                Garis Koordinasi: DPH
-              </span>
-            </div>
-
-            <div className="w-0.5 h-8 bg-white/80"></div>
-
-            {/* LEVEL 2: SEKRETARIS --- WAKIL KETUA --- BENDAHARA */}
-            <Reveal className="w-full max-w-6xl">
-              <div className="w-full bg-white/5 border border-white/15 rounded-2xl p-6 backdrop-blur-sm">
-                <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-center">
-                  {INITIAL_STRUCTURE.sekretaris.map((item) => (
-                    <div key={item.id} className="relative flex justify-center">
-                      <MemberCard nama={item.nama} jabatan={item.jabatan} foto={item.foto} />
-                    </div>
-                  ))}
-
-                  <div className="relative flex justify-center order-first lg:order-none">
-                    <div className="p-2 rounded-2xl bg-[#F1C40F]/10 border border-[#F1C40F]/40">
-                      <MemberCard
-                        nama={INITIAL_STRUCTURE.wakilKetua.nama}
-                        jabatan={INITIAL_STRUCTURE.wakilKetua.jabatan}
-                        foto={INITIAL_STRUCTURE.wakilKetua.foto}
-                        size="lg"
-                      />
-                    </div>
-                  </div>
-
-                  {INITIAL_STRUCTURE.bendahara.map((item) => (
-                    <div key={item.id} className="relative flex justify-center">
-                      <MemberCard nama={item.nama} jabatan={item.jabatan} foto={item.foto} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
-
-            <div className="w-0.5 h-8 bg-white/80"></div>
-            <div className="hidden lg:block w-2/3 border-t-2 border-white/80"></div>
-
-            {/* LEVEL 3: 3 DEPARTEMEN (KOMINFO, SDM, LITBANG) */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 w-full mt-4 lg:mt-0">
-              {INITIAL_STRUCTURE.departemen.map((dept, index) => (
-                <Reveal key={dept.id} delay={index * 150} className="h-full">
-                  <div className="flex flex-col items-center h-full">
-                    <div className="hidden lg:block w-0.5 h-6 bg-white/80"></div>
-
-                    <div className="w-full bg-white/5 border border-white/15 rounded-2xl p-5 flex flex-col items-center space-y-6 h-full">
-                      <span className="bg-[#F1C40F] text-[#21416e] font-extrabold text-xs px-4 py-1 rounded-full tracking-wider uppercase shadow">
-                        {dept.namaDepartemen}
-                      </span>
-
-                      <MemberCard
-                        nama={dept.kadep.nama}
-                        jabatan={dept.kadep.jabatan}
-                        foto={dept.kadep.foto}
-                        size="md"
-                      />
-
-                      <div className="w-full border-t border-dashed border-white/25 pt-5">
-                        <p className="text-center text-[11px] font-bold text-amber-300 uppercase tracking-wider mb-4">
-                          Anggota Departemen ({dept.anggota.length})
-                        </p>
-
-                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-4">
-                          {dept.anggota.map((anggota, idx) => (
-                            <MemberCard
-                              key={idx}
-                              nama={anggota.nama}
-                              jabatan={anggota.jabatan}
-                              foto={anggota.foto}
-                              size="sm"
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-
-            <div className="w-0.5 h-8 bg-white/80"></div>
-
-            <Reveal direction="zoom">
-              <div className="bg-white text-[#21416e] font-extrabold text-sm px-10 py-2 rounded-lg shadow-lg tracking-widest uppercase">
-                ANGGOTA
-              </div>
-            </Reveal>
-
-            <Reveal delay={150}>
-              <div className="pt-12">
-                <button
-                  onClick={() => {
-                    setActivePage('landing');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className="bg-[#F1C40F] hover:bg-yellow-500 text-[#21416e] font-bold px-6 py-3 rounded-lg text-sm transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 shadow-lg"
-                >
-                  ← Kembali ke Beranda
-                </button>
-              </div>
-            </Reveal>
+    <main className="flex-1 bg-gradient-to-b from-[#162d4d] via-[#1b365d] to-[#132642] text-white pt-28 pb-20 animate-page-in">
+      <div className="max-w-7xl mx-auto px-6">
+        {/* ==================== JUDUL & PERIODE ==================== */}
+        <div className="text-center mb-12">
+          <p className="text-[#F1C40F] font-bold text-xs sm:text-sm tracking-[0.2em] uppercase">
+            STRUKTUR KEPENGURUSAN
+          </p>
+          <h1 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-tight mt-2 uppercase">
+            HIMPUNAN MAHASISWA INFORMATIKA
+            <br />
+            UNIVERSITAS BANDAR LAMPUNG
+          </h1>
+          <div className="mt-5 inline-block bg-white text-[#eab308] font-extrabold text-sm sm:text-base px-7 py-2 rounded-xl shadow-md tracking-wider uppercase">
+            PERIODE 2026/2027
           </div>
         </div>
-      </section>
+
+        {/* ==================== MUBES, PEMBINA & DPH ==================== */}
+        <div className="flex flex-col items-center">
+          {/* MUBES */}
+          <div className="bg-white text-[#162d4d] font-extrabold text-xs sm:text-sm px-8 py-2 rounded-lg shadow-md uppercase tracking-wider">
+            MUBES
+          </div>
+
+          {/* Garis vertikal + cabang PEMBINA */}
+          <div className="relative h-14 flex items-center justify-center">
+            <div className="w-0.5 h-full bg-white/60"></div>
+            <div className="absolute left-1/2 top-1/2 -translate-y-1/2 flex items-center">
+              <div className="w-8 sm:w-10 border-t-2 border-dashed border-white/60"></div>
+              <div className="bg-white text-[#162d4d] font-extrabold text-[11px] px-4 py-1.5 rounded-lg shadow uppercase tracking-wider whitespace-nowrap">
+                PEMBINA
+              </div>
+            </div>
+          </div>
+
+          {/* KETUA UMUM + cabang DPH */}
+          <div className="relative flex items-center justify-center">
+            <div className="hidden sm:flex items-center absolute right-full mr-3 top-10">
+              <div className="bg-white text-[#162d4d] font-extrabold text-[11px] px-4 py-1.5 rounded-lg shadow uppercase tracking-wider">
+                DPH
+              </div>
+              <div className="w-8 border-t-2 border-dashed border-white/60"></div>
+            </div>
+
+            <KartuPengurusBagan person={STRUKTUR_DATA.ketum} isLarge={true} />
+          </div>
+
+          {/* Garis penghubung ke kotak BPH */}
+          <div className="w-0.5 h-8 bg-white/60"></div>
+
+          {/* ==================== KOTAK BADAN PENGURUS HARIAN (BPH) ==================== */}
+          <div className="w-full max-w-5xl bg-white/[0.05] border border-white/15 rounded-2xl p-6 sm:p-8 backdrop-blur-sm shadow-xl">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 items-center justify-items-center">
+              {STRUKTUR_DATA.bph.map((person, index) => (
+                <KartuPengurusBagan
+                  key={index}
+                  person={person}
+                  isLarge={Boolean(person.isCenter)}
+                  highlight={Boolean(person.isCenter)}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* ==================== GARIS CABANG KE 3 DEPARTEMEN ==================== */}
+          <div className="w-0.5 h-8 bg-white/60"></div>
+          <div className="hidden lg:block w-2/3 border-t-2 border-white/60 relative">
+            <div className="absolute left-0 top-0 w-0.5 h-6 bg-white/60"></div>
+            <div className="absolute left-1/2 -translate-x-1/2 top-0 w-0.5 h-6 bg-white/60"></div>
+            <div className="absolute right-0 top-0 w-0.5 h-6 bg-white/60"></div>
+          </div>
+
+          {/* ==================== 3 DEPARTEMEN ==================== */}
+          <div className="w-full grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6 items-start">
+            {STRUKTUR_DATA.departemen.map((dept, deptIdx) => (
+              <div
+                key={deptIdx}
+                className="bg-white/[0.05] border border-white/15 rounded-2xl p-6 flex flex-col items-center shadow-lg"
+              >
+                <div className="bg-[#F1C40F] text-[#162d4d] font-extrabold text-xs px-6 py-1.5 rounded-full uppercase tracking-wider shadow mb-6">
+                  {dept.judul}
+                </div>
+
+                {/* Kepala Departemen */}
+                <KartuPengurusBagan person={dept.kadep} isLarge={true} />
+
+                <div className="w-0.5 h-6 bg-white/40 my-2"></div>
+
+                {/* Anggota Departemen */}
+                <div className="w-full grid grid-cols-2 gap-4 pt-3 border-t border-white/10">
+                  {dept.anggota.map((member, mIdx) => (
+                    <div
+                      key={mIdx}
+                      className="group flex flex-col items-center text-center p-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] transition"
+                    >
+                      <FotoLingkaran
+                        foto={member.foto}
+                        nama={member.nama}
+                        sizeClass="w-14 h-14"
+                      />
+                      <p className="text-[#F1C40F] font-bold text-[10px] uppercase mt-2 leading-tight">
+                        {member.nama}
+                      </p>
+                      <p className="text-blue-100/80 text-[9px] uppercase mt-0.5">
+                        {member.jabatan}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Tombol Kembali */}
+          {setActivePage && (
+            <div className="mt-12">
+              <button
+                type="button"
+                onClick={() => {
+                  setActivePage('landing');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="border border-white/30 hover:border-[#F1C40F] hover:text-[#F1C40F] text-white text-xs font-bold px-6 py-3 rounded-full transition cursor-pointer"
+              >
+                ← Kembali ke Beranda
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
     </main>
   );
 }
