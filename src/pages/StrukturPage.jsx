@@ -21,7 +21,7 @@ function FotoLingkaran({ foto, nama, sizeClass = 'w-20 h-20', isLarge = false })
 
   return (
     <div
-      className={`${sizeClass} rounded-full border-2 border-[#F1C40F] bg-[#1c3861] overflow-hidden flex items-center justify-center mx-auto shadow-md transition-transform duration-300 group-hover:scale-105`}
+      className={`relative z-10 ${sizeClass} rounded-full border-2 border-[#F1C40F] bg-[#1c3861] overflow-hidden flex items-center justify-center mx-auto shadow-md transition-transform duration-300 group-hover:scale-105`}
     >
       {src && !imgError ? (
         <img
@@ -43,14 +43,19 @@ function FotoLingkaran({ foto, nama, sizeClass = 'w-20 h-20', isLarge = false })
   );
 }
 
-function KartuPengurusBagan({ person, isLarge = false, highlight = false }) {
+function KartuPengurusBagan({
+  person,
+  isLarge = false,
+  highlight = false,
+  className = '',
+}) {
   return (
     <div
       className={`group flex flex-col items-center text-center ${
         highlight
           ? 'bg-white/[0.06] border border-white/15 rounded-2xl px-5 py-4 shadow-lg'
           : ''
-      }`}
+      } ${className}`}
     >
       <FotoLingkaran
         foto={person.foto}
@@ -77,34 +82,39 @@ const STRUKTUR_DATA = {
   ketum: {
     nama: 'RAMADHAN TRIANSYAH',
     jabatan: 'KETUA UMUM',
-    foto: 'pengurus/ketum.jpg',
+    foto: 'pengurus/ketum-waketum/rama.jpeg',
   },
   bph: [
     {
       nama: 'SAFIRA TRIHAP SARI',
       jabatan: 'WAKIL SEKRETARIS',
-      foto: 'pengurus/wasekum.jpg',
+      foto: 'pengurus/sekum/safira.jpeg',
+      orderClass: 'order-3 lg:order-1',
     },
     {
       nama: 'AINY DWI MUKHTY',
       jabatan: 'SEKRETARIS UMUM',
-      foto: 'pengurus/sekum.jpg',
+      foto: 'pengurus/sekum/ainy.jpeg',
+      orderClass: 'order-2 lg:order-2',
     },
     {
       nama: 'MUHAMMAD RAFLI',
       jabatan: 'WAKIL KETUA',
-      foto: 'pengurus/waketum.jpg',
+      foto: 'pengurus/ketum-waketum/rafli.jpeg',
       isCenter: true,
+      orderClass: 'order-1 sm:col-span-2 lg:col-span-1 lg:order-3',
     },
     {
-      nama: 'NADIARA FANA PUSPITA',
+      nama: 'NADARA FANA PUSPITA',
       jabatan: 'BENDAHARA UMUM',
-      foto: 'pengurus/bendum.jpg',
+      foto: 'pengurus/bendum/nadara.jpeg',
+      orderClass: 'order-4 lg:order-4',
     },
     {
       nama: 'LARAS NATA NEGARA',
       jabatan: 'WAKIL BENDAHARA',
-      foto: 'pengurus/wabendum.jpg',
+      foto: 'pengurus/bendum/laras.jpeg',
+      orderClass: 'order-5 lg:order-5',
     },
   ],
   departemen: [
@@ -113,38 +123,38 @@ const STRUKTUR_DATA = {
       kadep: {
         nama: 'NAILA APRILIA',
         jabatan: 'KEPALA DEPARTEMEN KOMINFO',
-        foto: 'pengurus/kadep-kominfo.jpg',
+        foto: 'pengurus/kominfo/naila.jpeg',
       },
       anggota: [
         {
           nama: 'ARNOF DWI FERDIZA',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/Arnof.jpeg',
+          foto: 'pengurus/kominfo/arnof.jpeg',
         },
         {
           nama: 'FAIZ AJI SAPTA WIJAYA',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/kominfo-2.jpg',
+          foto: 'pengurus/kominfo/aji.jpeg',
         },
         {
           nama: 'NAJWAN ARGYA ZILGWIN',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/kominfo-3.jpg',
+          foto: 'pengurus/kominfo/juan.jpeg',
         },
         {
           nama: 'ALLISYA AUREL PUTRI',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/kominfo-4.jpg',
+          foto: 'pengurus/kominfo/allisya.jpeg',
         },
         {
           nama: 'TRIGIAN PRANATA',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/kominfo-5.jpg',
+          foto: 'pengurus/kominfo/trigian.jpeg',
         },
         {
           nama: 'ALYCYA SYAHIRA HANAFI',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/kominfo-6.jpg',
+          foto: 'pengurus/kominfo/alycya.jpeg',
         },
       ],
     },
@@ -153,48 +163,48 @@ const STRUKTUR_DATA = {
       kadep: {
         nama: 'AURA FERONICA',
         jabatan: 'KEPALA DEPARTEMEN SDM',
-        foto: 'pengurus/kadep-sdm.jpg',
+        foto: 'pengurus/sdm/aura.jpeg',
       },
       anggota: [
         {
           nama: 'M. EFFINO AL HADID',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/sdm-1.jpg',
+          foto: 'pengurus/sdm/adit.jpeg',
         },
         {
           nama: 'M. JASON ARYA PAMUNGKAS',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/sdm-2.jpg',
+          foto: 'pengurus/sdm/jason.jpeg',
         },
         {
           nama: 'M. FAJAR RAMADHAN ALISYAD',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/sdm-3.jpg',
+          foto: 'pengurus/sdm/arsyad.jpeg',
         },
         {
           nama: 'AHBID OKTAVIAN WILDANI',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/sdm-4.jpg',
+          foto: 'pengurus/sdm/ahbid.jpeg',
         },
         {
           nama: 'EKA SETIAWATI',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/sdm-5.jpg',
+          foto: 'pengurus/sdm/eka.jpeg',
         },
         {
           nama: 'CANDRA LUKITA',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/sdm-6.jpg',
+          foto: 'pengurus/sdm/candra.jpeg',
         },
         {
           nama: 'LUCIANA GABRIELA DESTARI',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/sdm-7.jpg',
+          foto: 'pengurus/sdm/abel.jpeg',
         },
         {
           nama: 'SEPTIRA ASYFA MAHARANI',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/sdm-8.jpg',
+          foto: 'pengurus/sdm/syfa.jpeg',
         },
       ],
     },
@@ -203,43 +213,43 @@ const STRUKTUR_DATA = {
       kadep: {
         nama: 'ZDAHRA ZAQYA AL HUSNA',
         jabatan: 'KEPALA DEPARTEMEN LITBANG',
-        foto: 'pengurus/kadep-litbang.jpg',
+        foto: 'pengurus/litbang/zdahra.jpeg',
       },
       anggota: [
         {
           nama: 'MASRUR AFANDI',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/litbang-1.jpg',
+          foto: 'pengurus/litbang/masrur.jpeg',
         },
         {
           nama: 'DEDI MALIK SAPUTRA',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/litbang-2.jpg',
+          foto: 'pengurus/litbang/malik.jpeg',
         },
         {
           nama: 'JOHAN SATRIA PERKASA',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/litbang-3.jpg',
+          foto: 'pengurus/litbang/johan.jpeg',
         },
         {
           nama: 'CALYSTA ZAHRA ELYSIA',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/litbang-4.jpg',
+          foto: 'pengurus/litbang/calysta.jpeg',
         },
         {
           nama: 'M. RAEHAN AL FAZRI YASIN',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/litbang-5.jpg',
+          foto: 'pengurus/litbang/raehan.jpeg',
         },
         {
           nama: 'ZAHRA BINTANG DEWI S.',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/litbang-6.jpg',
+          foto: 'pengurus/litbang/zahra.jpeg',
         },
         {
           nama: 'ACHMAD LUTH FALLAH',
           jabatan: 'ANGGOTA DEPARTEMEN',
-          foto: 'pengurus/litbang-7.jpg',
+          foto: 'pengurus/litbang/fallah.jpeg',
         },
       ],
     },
@@ -276,20 +286,20 @@ export default function StrukturPage({ setActivePage }) {
           <div className="relative h-14 flex items-center justify-center">
             <div className="w-0.5 h-full bg-white/60"></div>
             <div className="absolute left-1/2 top-1/2 -translate-y-1/2 flex items-center">
-              <div className="w-8 sm:w-10 border-t-2 border-dashed border-white/60"></div>
-              <div className="bg-white text-[#162d4d] font-extrabold text-[11px] px-4 py-1.5 rounded-lg shadow uppercase tracking-wider whitespace-nowrap">
+              <div className="w-6 sm:w-10 border-t-2 border-dashed border-white/60"></div>
+              <div className="bg-white text-[#162d4d] font-extrabold text-[10px] sm:text-[11px] px-3 sm:px-4 py-1.5 rounded-lg shadow uppercase tracking-wider whitespace-nowrap">
                 PEMBINA
               </div>
             </div>
           </div>
 
-          {/* KETUA UMUM + cabang DPH */}
+          {/* KETUA UMUM + cabang DPH tersambung tepat ke lingkaran foto */}
           <div className="relative flex items-center justify-center">
-            <div className="hidden sm:flex items-center absolute right-full mr-3 top-10">
-              <div className="bg-white text-[#162d4d] font-extrabold text-[11px] px-4 py-1.5 rounded-lg shadow uppercase tracking-wider">
+            <div className="flex items-center absolute right-1/2 mr-12 top-12 -translate-y-1/2">
+              <div className="bg-white text-[#162d4d] font-extrabold text-[10px] sm:text-[11px] px-3 sm:px-4 py-1.5 rounded-lg shadow uppercase tracking-wider">
                 DPH
               </div>
-              <div className="w-8 border-t-2 border-dashed border-white/60"></div>
+              <div className="w-6 sm:w-10 border-t-2 border-dashed border-white/60"></div>
             </div>
 
             <KartuPengurusBagan person={STRUKTUR_DATA.ketum} isLarge={true} />
@@ -307,6 +317,7 @@ export default function StrukturPage({ setActivePage }) {
                   person={person}
                   isLarge={Boolean(person.isCenter)}
                   highlight={Boolean(person.isCenter)}
+                  className={person.orderClass || ''}
                 />
               ))}
             </div>
@@ -321,7 +332,7 @@ export default function StrukturPage({ setActivePage }) {
           </div>
 
           {/* ==================== 3 DEPARTEMEN ==================== */}
-          <div className="w-full grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6 items-start">
+          <div className="w-full grid grid-cols-1 lg:grid-cols-3 gap-6 mt-0 lg:mt-6 items-start">
             {STRUKTUR_DATA.departemen.map((dept, deptIdx) => (
               <div
                 key={deptIdx}
@@ -337,7 +348,7 @@ export default function StrukturPage({ setActivePage }) {
                 <div className="w-0.5 h-6 bg-white/40 my-2"></div>
 
                 {/* Anggota Departemen */}
-                <div className="w-full grid grid-cols-2 gap-4 pt-3 border-t border-white/10">
+                <div className="w-full grid grid-cols-2 gap-3.5 sm:gap-4 pt-3 border-t border-white/10">
                   {dept.anggota.map((member, mIdx) => (
                     <div
                       key={mIdx}
