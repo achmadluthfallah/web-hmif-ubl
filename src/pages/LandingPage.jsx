@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { INITIAL_GALLERY } from '../data/dummyData.js';
 import logoHmif from '../assets/logo-hmif.png';
 
 function Reveal({ children, delay = 0, direction = 'up', className = '' }) {
@@ -84,16 +83,15 @@ export default function LandingPage({
     };
   }, [activePhoto, activeBerita]);
 
-  const galleryItems =
-    galeri && galeri.length > 0
-      ? galeri.map((item) => ({
-          ...item,
-          foto: item.gambar || item.foto,
-          deskripsi:
-            item.deskripsi ||
-            'Dokumentasi kegiatan resmi Himpunan Mahasiswa Informatika Universitas Bandar Lampung.',
-        }))
-      : INITIAL_GALLERY;
+  const galleryItems = Array.isArray(galeri)
+    ? galeri.map((item) => ({
+        ...item,
+        foto: item.gambar || item.foto,
+        deskripsi:
+          item.deskripsi ||
+          'Dokumentasi kegiatan resmi Himpunan Mahasiswa Informatika Universitas Bandar Lampung.',
+      }))
+    : [];
 
   const categories = ['Semua', 'SDM', 'Kominfo', 'Litbang'];
 
@@ -114,7 +112,7 @@ export default function LandingPage({
     },
     {
       key: 'sekretaris',
-      kode: 'SKU',
+      kode: 'SEK',
       nama: 'SEKRETARIS UMUM',
       deskripsi:
         'Mengelola administrasi kesekretariatan, persuratan resmi, notulensi rapat, serta pengarsipan dokumen organisasi.',
@@ -333,46 +331,54 @@ export default function LandingPage({
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredGallery.map((item, index) => (
-              <Reveal key={item.id} delay={(index % 3) * 120} className="h-full">
-                <div
-                  onClick={() => setActivePhoto(item)}
-                  className="group h-full bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 cursor-pointer border border-gray-100 flex flex-col justify-between"
-                >
-                  <div className="relative h-56 overflow-hidden">
-                    <img
-                      src={item.foto}
-                      alt={item.judul}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <span className="absolute top-3 left-3 bg-[#21416e]/90 text-[#F1C40F] text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm">
-                      Prokja {item.kategori}
-                    </span>
-                  </div>
-
-                  <div className="p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                      <p className="text-xs text-gray-400 font-semibold">{item.tanggal}</p>
-                      <h3 className="text-lg font-bold text-[#21416e] mt-1 group-hover:text-blue-700 transition">
-                        {item.judul}
-                      </h3>
-                      <p className="text-gray-500 text-sm mt-2 line-clamp-2">{item.deskripsi}</p>
-                    </div>
-
-                    <div className="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-[#21416e]">
-                      <span>Klik untuk perbesar foto</span>
-                      <span className="group-hover:translate-x-1.5 transition-transform duration-300">
-                        →
+          {filteredGallery.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+              {filteredGallery.map((item, index) => (
+                <Reveal key={item.id} delay={(index % 3) * 120} className="h-full">
+                  <div
+                    onClick={() => setActivePhoto(item)}
+                    className="group h-full bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 cursor-pointer border border-gray-100 flex flex-col justify-between"
+                  >
+                    <div className="relative h-56 overflow-hidden">
+                      <img
+                        src={item.foto}
+                        alt={item.judul}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <span className="absolute top-3 left-3 bg-[#21416e]/90 text-[#F1C40F] text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm">
+                        Prokja {item.kategori}
                       </span>
                     </div>
+
+                    <div className="p-6 flex-1 flex flex-col justify-between">
+                      <div>
+                        <p className="text-xs text-gray-400 font-semibold">{item.tanggal}</p>
+                        <h3 className="text-lg font-bold text-[#21416e] mt-1 group-hover:text-blue-700 transition">
+                          {item.judul}
+                        </h3>
+                        <p className="text-gray-500 text-sm mt-2 line-clamp-2">{item.deskripsi}</p>
+                      </div>
+
+                      <div className="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-[#21416e]">
+                        <span>Klik untuk perbesar foto</span>
+                        <span className="group-hover:translate-x-1.5 transition-transform duration-300">
+                          →
+                        </span>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+                </Reveal>
+              ))}
+            </div>
+          ) : (
+            <div className="bg-white rounded-2xl border border-dashed border-gray-300 p-12 text-center">
+              <p className="text-gray-500 text-sm font-medium">
+                Belum ada dokumentasi kegiatan yang ditampilkan.
+              </p>
+            </div>
+          )}
         </div>
       </section>
 
@@ -439,74 +445,10 @@ export default function LandingPage({
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <Reveal delay={0}>
-                <div className="rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1.5">
-                  <img
-                    src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80"
-                    alt="Berita 1"
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-48 object-cover"
-                  />
-                  <div className="p-6">
-                    <span className="text-xs font-semibold text-gray-400">14 OKTOBER 2026</span>
-                    <h3 className="text-lg font-bold text-[#21416e] mt-1 mb-2">
-                      Pelatihan Pengembangan Web untuk Mahasiswa Baru
-                    </h3>
-                    <p className="text-gray-500 text-sm">
-                      Kegiatan pelatihan internal HMIF UBL guna meningkatkan keterampilan pemrograman
-                      React &amp; Tailwind.
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-
-              <Reveal delay={120}>
-                <div className="rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1.5">
-                  <img
-                    src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80"
-                    alt="Berita 2"
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-48 object-cover"
-                  />
-                  <div className="p-6">
-                    <span className="text-xs font-semibold text-gray-400">02 OKTOBER 2026</span>
-                    <h3 className="text-lg font-bold text-[#21416e] mt-1 mb-2">
-                      Open Recruitment Pengurus HMIF UBL Periode Terbaru
-                    </h3>
-                    <p className="text-gray-500 text-sm">
-                      Kesempatan bagi seluruh mahasiswa aktif Informatika UBL untuk bergabung dalam
-                      kepengurusan.
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-
-              <Reveal delay={240}>
-                <div className="rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1.5">
-                  <img
-                    src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80"
-                    alt="Kajian 1"
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-48 object-cover"
-                  />
-                  <div className="p-6">
-                    <span className="text-xs font-semibold text-amber-500 uppercase">
-                      KAJIAN LITBANG
-                    </span>
-                    <h3 className="text-lg font-bold text-[#21416e] mt-1 mb-2">
-                      Dampak Kecerdasan Buatan di Industri Perangkat Lunak
-                    </h3>
-                    <p className="text-gray-500 text-sm">
-                      Kajian akademis Departemen Litbang mengenai adopsi kecerdasan buatan dalam
-                      kurikulum informatika.
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
+            <div className="bg-[#F8FAFC] rounded-2xl border border-dashed border-gray-300 p-12 text-center">
+              <p className="text-gray-500 text-sm font-medium">
+                Belum ada berita atau kajian terbaru yang dipublikasikan.
+              </p>
             </div>
           )}
         </div>
