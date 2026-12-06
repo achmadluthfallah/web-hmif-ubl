@@ -121,6 +121,7 @@ const PILAR_DATA = {
       'Mengatur pemasukan dan pengeluaran kas.',
       'Mengelola iuran anggota.',
       'Membuat laporan dan pencatatan keuangan.',
+      'Bertanggung jawab atas kas anggota HMIF',
     ],
     pengurus: [
       {
