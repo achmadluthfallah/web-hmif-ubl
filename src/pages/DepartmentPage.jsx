@@ -219,10 +219,10 @@ const PILAR_DATA = {
     tentang:
       'Departemen Kominfo (Komunikasi dan Informasi) bertanggung jawab mengemas konten kreatif, merancang visual desain grafis yang intuitif, mengelola media sosial resmi, hingga mengarsipkan rekam jejak kegiatan organisasi.',
     fokusKerja: [
+      'Bertanggung jawab atas akun sosial media HMIF.',
       'Membuat konten informasi dan grafis seputar teknologi.',
       'Mendokumentasikan kegiatan organisasi.',
       'Mengelola arsip dokumentasi kegiatan HMIF.',
-      'Bertanggung jawab atas akun sosial media HMIF.',
     ],
     pengurus: [
       {
