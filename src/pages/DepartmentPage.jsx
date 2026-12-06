@@ -222,6 +222,7 @@ const PILAR_DATA = {
       'Membuat konten informasi dan grafis seputar teknologi.',
       'Mendokumentasikan kegiatan organisasi.',
       'Mengelola arsip dokumentasi kegiatan HMIF.',
+      'Bertanggung jawab atas akun sosial media HMIF.',
     ],
     pengurus: [
       {
