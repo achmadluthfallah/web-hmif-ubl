@@ -19,16 +19,18 @@ export default function Footer() {
         <div>
           <h4 className="text-[#F1C40F] font-bold mb-4">Kontak Kami</h4>
           <ul className="space-y-2 text-sm text-gray-300">
-            <li>WhatsApp: +62 812-3456-7890</li>
-            <li>Email: hmif@ubl.ac.id</li>
+            <li>WhatsApp: +62 831 1552 4551</li>
+            <li>Email: hmifubl@gmail.com</li>
           </ul>
         </div>
 
         <div>
           <h4 className="text-[#F1C40F] font-bold mb-4">Sosial Media</h4>
           <ul className="space-y-2 text-sm text-gray-300">
-            <li><a href="#" className="hover:text-[#F1C40F] transition">Instagram (@hmif_ubl)</a></li>
-            <li><a href="#" className="hover:text-[#F1C40F] transition">YouTube (HMIF UBL Official)</a></li>
+            <li><a href="https://www.instagram.com/hmifubl?cnvx=N2c5NWFhZWFhYXls" className="hover:text-[#F1C40F] transition">Instagram: hmifubl</a></li>
+            <li><a href="https://youtube.com/@hmifubl2589?si=dtCrfRCE3UKnX0zM" className="hover:text-[#F1C40F] transition">YouTube: HMIF UBL</a></li>
+            <li><a href="https://www.facebook.com/share/1DzdLgUKk9/?mibextid=wwXIfr" className="hover:text-[#F1C40F] transition">Facebook: Hmif Ubl</a></li>
+            <li><a href="https://www.tiktok.com/@hmif.ubl?_r=1&_t=ZS-9Bwiglc1HaJ" className="hover:text-[#F1C40F] transition">Tiktok: HMIF UBL</a></li>
           </ul>
         </div>
 

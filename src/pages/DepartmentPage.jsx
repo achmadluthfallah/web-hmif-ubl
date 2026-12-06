@@ -59,10 +59,10 @@ const PILAR_DATA = {
     tentang:
       'Pimpinan HMIF UBL terdiri dari Ketua Umum dan Wakil Ketua Umum yang berperan sebagai pengambil kebijakan tertinggi, koordinator utama seluruh departemen, serta representasi resmi Himpunan Mahasiswa Informatika Universitas Bandar Lampung.',
     fokusKerja: [
-      'Memimpin dan mengoordinasikan seluruh program kerja Badan Pengurus Harian dan Departemen',
-      'Menetapkan kebijakan strategis serta mewakili organisasi dalam hubungan internal maupun eksternal kampus',
-      'Mengawasi sinergi dan stabilitas kinerja kepengurusan HMIF UBL selama satu periode',
-      'Mengevaluasi capaian organisasi dan memastikan terlaksananya aspirasi mahasiswa Informatika',
+      'Mengkoordinasikan dan mengawasi seluruh kegiatan organisasi.',
+      'Mengatur arah gerak dan kebijakan organisasi.',
+      'Mengawasi kinerja kepengurusan.',
+      'Menyusun program unggulan organisasi.',
     ],
     pengurus: [
       {
@@ -86,12 +86,12 @@ const PILAR_DATA = {
     judul: 'SEKRETARIS UMUM',
     subjudul: 'Kesekretariatan & Administrasi • 2 Anggota Pengurus Inti',
     tentang:
-      'Sekretaris Umum terdiri dari 2 anggota yang bertanggung jawab penuh atas tata kelola administrasi kesekretariatan, pembuatan surat-menyurat resmi, pencatatan notulensi rapat, serta pengarsipan dokumen penting HMIF UBL.',
+      'Sekretaris Umum dan Wakil Sekertaris memiliki peran vital dalam mengelola administrasi kesekretariatan, mulai dari pengarsipan surat masuk dan keluar, pencatatan hasil rapat, hingga berkolaborasi dengan ketua untuk mengatur jalannya kegiatan.',
     fokusKerja: [
-      'Mengelola seluruh administrasi surat-menyurat resmi internal maupun eksternal HMIF UBL',
-      'Menyusun notulensi rapat pengurus, rapat kerja, serta musyawarah organisasi',
-      'Mengarsipkan proposal, laporan pertanggungjawaban (LPJ), dan database dokumen himpunan',
-      'Mengatur penjadwalan agenda rapat dan koordinasi administratif antar departemen',
+      'Mengelola administrasi dan kesekretariatan.',
+      'Mengatur surat masuk dan surat keluar.',
+      'Mengelola arsip dan dokumen organisasi.',
+      'Mengurus pendataan anggota dan KTA.',
     ],
     pengurus: [
       {
@@ -115,12 +115,12 @@ const PILAR_DATA = {
     judul: 'BENDAHARA UMUM',
     subjudul: 'Keuangan & Anggaran • 2 Anggota Pengurus Inti',
     tentang:
-      'Bendahara Umum terdiri dari 2 anggota yang bertugas mengelola sirkulasi kas organisasi, menyusun rencana anggaran biaya setiap program kerja, serta menjamin transparansi dan akuntabilitas laporan keuangan HMIF UBL.',
+      'Bendahara Umum dan Wakil Bendahara bertanggung jawab penuh atas manajemen keuangan organisasi, yang meliputi pencatatan laporan dana secara rinci, mengatur sirkulasi keluar masuknya uang.',
     fokusKerja: [
-      'Menyusun Rencana Anggaran Biaya (RAB) untuk seluruh program kerja organisasi',
-      'Mengelola pemasukan, pengeluaran, serta pencatatan pembukuan kas HMIF UBL secara tertib',
-      'Melakukan verifikasi dan audit laporan keuangan setiap kegiatan kepanitiaan',
-      'Menyampaikan laporan transparansi keuangan berkala kepada pengurus dan anggota',
+      'Mengelola keuangan organisasi.',
+      'Mengatur pemasukan dan pengeluaran kas.',
+      'Mengelola iuran anggota.',
+      'Membuat laporan dan pencatatan keuangan.',
     ],
     pengurus: [
       {
@@ -144,12 +144,13 @@ const PILAR_DATA = {
     judul: 'DEPARTEMEN SDM',
     subjudul: 'Sumber Daya Manusia • Kaderisasi & Pengembangan Anggota',
     tentang:
-      'Departemen Sumber Daya Manusia (SDM) berperan sebagai garda terdepan dalam proses kaderisasi, pengelolaan penerimaan pengurus baru (Open Recruitment), menjaga keharmonisan internal, serta meningkatkan soft-skill dan kapasitas kepemimpinan seluruh anggota HMIF UBL.',
+      'Departemen SDM (Sumber Daya Manusia) merupakan Pilar utama penggerak potensi dan relasi organisasi! SDM bertugas mengelola proses open recruitment, mempererat jejaring persahabatan eksternal, serta mengawal pengembangan karakter dan potensi seluruh anggota HMIF.',
     fokusKerja: [
-      'Open Recruitment & Kaderisasi Pengurus Baru HMIF UBL',
-      'Latihan Dasar Kepemimpinan Mahasiswa (LDKM)',
-      'Upgrading & Malam Keakraban Internal Pengurus',
-      'Monitoring Keaktifan & Apresiasi Kinerja Anggota',
+      'Mengembangkan kualitas dan kemampuan anggota.',
+      'Mengelola penerimaan anggota baru.',
+      'Menyelenggarakan pra-diklat dan diklat.',
+      'Mengadakan kegiatan sosial dan kebersamaan anggota.',
+      'Mengembangkan kemampuan Public Speaking.'
     ],
     pengurus: [
       {
@@ -215,12 +216,11 @@ const PILAR_DATA = {
     judul: 'DEPARTEMEN KOMINFO',
     subjudul: 'Komunikasi & Informasi • Publikasi, Media & Branding Organisasi',
     tentang:
-      'Departemen Komunikasi dan Informasi (Kominfo) bertanggung jawab mengelola arus informasi publik, membangun identitas visual (branding) organisasi, mengelola media sosial serta website resmi HMIF UBL, dan mendokumentasikan seluruh kegiatan himpunan.',
+      'Departemen Kominfo (Komunikasi dan Informasi) bertanggung jawab mengemas konten kreatif, merancang visual desain grafis yang intuitif, mengelola media sosial resmi, hingga mengarsipkan rekam jejak kegiatan organisasi.',
     fokusKerja: [
-      'Pengelolaan Website & Kanal Media Sosial Resmi HMIF UBL',
-      'Publikasi Informasi Akademik, Prestasi & Agenda Kegiatan',
-      'Desain Grafis, Produksi Konten Kreatif & Company Profile',
-      'Dokumentasi & Liputan Seluruh Program Kerja Himpunan',
+      'Membuat konten informasi dan grafis seputar teknologi.',
+      'Mendokumentasikan kegiatan organisasi.',
+      'Mengelola arsip dokumentasi kegiatan HMIF.',
     ],
     pengurus: [
       {
@@ -274,12 +274,12 @@ const PILAR_DATA = {
     judul: 'DEPARTEMEN LITBANG',
     subjudul: 'Penelitian & Pengembangan • Riset Teknologi, Kajian & Evaluasi',
     tentang:
-      'Departemen Penelitian dan Pengembangan (Litbang) berfokus pada kajian keilmuan informatika, penyelenggaraan pelatihan teknologi, penyerapan aspirasi mahasiswa, serta evaluasi pengembangan mutu program kerja HMIF UBL.',
+      'Departemen Litbang (Penelitian dan Pengembangan) berfokus mendorong budaya riset, merancang program pengembangan akademis, serta mendokumentasikan setiap karya dan kegiatan penelitian organisasi.',
     fokusKerja: [
-      'Menyelenggarakan workshop, seminar, dan pelatihan pemrograman bagi mahasiswa',
-      'Menyusun kajian ilmiah dan diskusi isu perkembangan teknologi informasi terkini',
-      'Menghimpun dan menganalisis kotak aspirasi mahasiswa Program Studi Informatika',
-      'Melakukan riset evaluasi keberhasilan program kerja sebagai bahan perbaikan organisasi',
+      'Mengembangkan penelitian dan pengetahuan teknologi.',
+      'Mengadakan kegiatan pengembangan teknologi.',
+      'Menyelenggarakan pelatihan dan kegiatan belajar bersama.',
+      'Mengembangkan kemampuan anggota melalui pelatihan.',
     ],
     pengurus: [
       {
